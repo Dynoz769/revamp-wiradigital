@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wiradigital — Upah Freelancer & Content Creator. Satu Platform.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E1116; --ink-soft:#2A2F38; --paper:#FAF8F4; --paper-2:#F2EEE6;
+    --gold:#E8A33D; --gold-deep:#C9821C;
+    --creator:#15B8A6; --creator-deep:#0E8C7E;
+    --gig:#5B5BD6; --gig-deep:#4848B8;
+    --line:#E0DACE; --line-strong:#C9C1B1; --muted:#6B7280;
+    --shadow:0 1px 2px rgba(14,17,22,.04),0 8px 28px rgba(14,17,22,.07);
+    --shadow-lg:0 24px 60px rgba(14,17,22,.14);
+    --r:16px;
+    --accent:var(--gig); --accent-deep:var(--gig-deep);
+    --fb:#1877F2;--ig:#E1306C;--tt:#000000;--xx:#111111;--th:#000000;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(--ink);
+    line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,.disp{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;line-height:1.05}
+  .mono{font-family:'JetBrains Mono',monospace}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  /* ---------- page views ---------- */
+  .page{display:none}
+  .page.active{display:block}
+
+  /* ---------- announcement ---------- */
+  .ann{background:var(--ink);color:var(--paper);font-size:13.5px;text-align:center;padding:9px 16px}
+  .ann b{color:var(--gold)}
+  .ann a{border-bottom:1px solid rgba(232,163,61,.5);padding-bottom:1px;white-space:nowrap}
+
+  /* ---------- nav ---------- */
+  nav{position:sticky;top:0;z-index:50;background:rgba(250,248,244,.82);
+    backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:32px;height:66px}
+  .logo{font-family:'Space Grotesk';font-weight:700;font-size:21px;display:flex;align-items:center;gap:9px;cursor:pointer}
+  .logo .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--gig),var(--creator));
+    display:grid;place-items:center;color:#fff;font-size:15px;font-weight:700}
+  .nav-links{display:flex;gap:26px;font-size:14.5px;font-weight:500;color:var(--ink-soft)}
+  .nav-links a{cursor:pointer;transition:.15s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-links a.active{color:var(--creator-deep);font-weight:600}
+  .nav-cta{margin-left:auto;display:flex;gap:10px;align-items:center}
+  .btn{font-family:'Inter';font-weight:600;font-size:14.5px;border:none;cursor:pointer;
+    padding:11px 18px;border-radius:11px;transition:.18s;display:inline-flex;align-items:center;gap:7px}
+  .btn-ghost{background:transparent;color:var(--ink)}
+  .btn-ghost:hover{background:var(--paper-2)}
+  .btn-solid{background:var(--ink);color:var(--paper)}
+  .btn-solid:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+  .btn-accent{background:var(--accent);color:#fff}
+  .btn-accent:hover{background:var(--accent-deep);transform:translateY(-1px);box-shadow:var(--shadow)}
+  .btn-creator{background:var(--creator);color:#fff}
+  .btn-creator:hover{background:var(--creator-deep);transform:translateY(-1px);box-shadow:var(--shadow)}
+  .nav-toggle{display:none}
+
+  /* ======================== HOME PAGE STYLES ======================== */
+
+  /* ---------- hero ---------- */
+  .hero{padding:54px 0 30px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;
+    letter-spacing:.04em;text-transform:uppercase;color:var(--accent-deep);
+    background:#fff;border:1px solid var(--line);padding:6px 13px;border-radius:30px;box-shadow:var(--shadow)}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);
+    box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+  h1.hero-h{font-size:clamp(38px,5.4vw,62px);font-weight:700;margin:20px 0 0}
+  h1.hero-h .sw{color:var(--accent);transition:color .4s}
+  .hero-sub{font-size:18px;color:var(--ink-soft);max-width:520px;margin-top:18px}
+  .hero-actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+  .btn-lg{padding:14px 24px;font-size:15.5px;border-radius:13px}
+
+  .modeswitch{display:inline-flex;background:var(--paper-2);border:1px solid var(--line);
+    border-radius:14px;padding:5px;gap:4px;position:relative}
+  .modeswitch button{position:relative;z-index:2;background:none;border:none;cursor:pointer;
+    font-family:'Space Grotesk';font-weight:600;font-size:14.5px;color:var(--muted);
+    padding:11px 20px;border-radius:10px;display:flex;align-items:center;gap:9px;transition:color .25s}
+  .modeswitch button.on{color:#fff}
+  .modeswitch button .ic{font-size:16px}
+  .slider{position:absolute;top:5px;left:5px;height:calc(100% - 10px);border-radius:10px;
+    background:var(--accent);transition:transform .32s cubic-bezier(.6,.05,.2,1),background .32s,width .32s;z-index:1;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+  .switch-cap{font-size:13px;color:var(--muted);margin-top:14px;max-width:380px}
+
+  .trust{display:flex;gap:34px;margin-top:34px;flex-wrap:wrap}
+  .trust .n{font-family:'Space Grotesk';font-weight:700;font-size:24px}
+  .trust .l{font-size:12.5px;color:var(--muted);margin-top:2px}
+
+  .panel{background:#fff;border:1px solid var(--line);border-radius:22px;
+    box-shadow:var(--shadow-lg);padding:22px;position:relative;overflow:hidden}
+  .panel:before{content:"";position:absolute;inset:0;
+    background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 60%);
+    transition:background .4s}
+  .panel-head{display:flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600;
+    color:var(--muted);margin-bottom:16px;position:relative}
+  .panel-head .pip{width:9px;height:9px;border-radius:50%;background:var(--accent)}
+
+  .gigcard{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);
+    border-radius:14px;background:var(--paper);margin-bottom:11px;transition:.2s}
+  .gigcard:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .gig-thumb{width:56px;height:56px;border-radius:11px;flex:none;
+    background:linear-gradient(135deg,var(--gig),#8a7bff);display:grid;place-items:center;font-size:24px}
+  .gig-meta b{font-size:14.5px;display:block}
+  .gig-meta span{font-size:12.5px;color:var(--muted)}
+  .gig-price{margin-left:auto;text-align:right}
+  .gig-price .p{font-family:'Space Grotesk';font-weight:700;font-size:15px}
+  .gig-price .s{font-size:11px;color:var(--creator-deep);font-weight:600}
+
+  .score-demo{display:none}
+  .score-top{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .ava{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#15B8A6,#3dd6c4);
+    display:grid;place-items:center;color:#fff;font-weight:700;font-family:'Space Grotesk';font-size:18px;flex:none}
+  .score-top b{font-size:15px;display:block}
+  .score-top span{font-size:12.5px;color:var(--muted)}
+  .verified{margin-left:auto;font-size:11px;font-weight:700;color:var(--creator-deep);
+    background:color-mix(in srgb,var(--creator) 14%,#fff);padding:4px 10px;border-radius:20px}
+  .bignum{display:flex;align-items:baseline;gap:8px;margin:4px 0 6px}
+  .bignum .v{font-family:'Space Grotesk';font-weight:700;font-size:52px;line-height:1;color:var(--creator-deep)}
+  .bignum .o{font-size:18px;color:var(--muted);font-weight:600}
+  .bignum .tag{margin-left:auto;font-size:12px;font-weight:700;color:#fff;background:var(--creator);
+    padding:5px 11px;border-radius:8px;align-self:center}
+  .meter{height:9px;border-radius:6px;background:var(--paper-2);overflow:hidden;margin-bottom:18px}
+  .meter i{display:block;height:100%;width:0;border-radius:6px;
+    background:linear-gradient(90deg,var(--creator),#3dd6c4);transition:width 1.1s cubic-bezier(.5,0,.1,1)}
+  .plats{display:flex;gap:7px;margin-bottom:16px;flex-wrap:wrap}
+  .plat{font-size:11.5px;font-weight:600;display:flex;align-items:center;gap:5px;
+    border:1px solid var(--line);border-radius:8px;padding:5px 9px;background:var(--paper)}
+  .plat .pd{width:14px;height:14px;border-radius:4px;display:grid;place-items:center;font-size:9px;color:#fff}
+  .factors{display:grid;gap:9px}
+  .frow{display:flex;align-items:center;gap:10px;font-size:12.5px}
+  .frow .fl{width:96px;color:var(--ink-soft);font-weight:500;flex:none}
+  .frow .fbar{flex:1;height:6px;background:var(--paper-2);border-radius:4px;overflow:hidden}
+  .frow .fbar i{display:block;height:100%;background:var(--creator);border-radius:4px;width:0;transition:width 1s ease .3s}
+  .frow .fv{width:28px;text-align:right;font-family:'JetBrains Mono';font-weight:700;font-size:12px;color:var(--creator-deep)}
+
+  body.creator-mode{--accent:var(--creator);--accent-deep:var(--creator-deep)}
+
+  section.blk{padding:74px 0}
+  .sec-eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--accent-deep)}
+  h2.sec-h{font-size:clamp(28px,3.6vw,40px);font-weight:700;margin:10px 0 12px}
+  .sec-lead{font-size:16.5px;color:var(--ink-soft);max-width:620px}
+  .sec-head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:36px;flex-wrap:wrap}
+
+  .engines{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .engine{border:1px solid var(--line);border-radius:20px;padding:30px;background:#fff;position:relative;overflow:hidden;transition:.25s}
+  .engine:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+  .engine.gig{border-top:4px solid var(--gig)}
+  .engine.creator{border-top:4px solid var(--creator)}
+  .engine .badge{font-family:'Space Grotesk';font-weight:700;font-size:13px;letter-spacing:.03em;
+    text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:30px;color:#fff}
+  .engine.gig .badge{background:var(--gig)}
+  .engine.creator .badge{background:var(--creator)}
+  .engine h3{font-size:24px;font-weight:700;margin:18px 0 8px}
+  .engine p{font-size:15px;color:var(--ink-soft);margin-bottom:18px}
+  .engine ul{list-style:none;display:grid;gap:11px}
+  .engine li{display:flex;gap:10px;font-size:14.5px;align-items:flex-start}
+  .engine li .ck{flex:none;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;
+    font-size:12px;color:#fff;margin-top:1px}
+  .engine.gig li .ck{background:var(--gig)}
+  .engine.creator li .ck{background:var(--creator)}
+
+  .omni{background:var(--ink);color:var(--paper);border-radius:24px;padding:46px;
+    display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;margin-top:8px}
+  .omni h2{color:#fff;font-size:clamp(26px,3.4vw,36px)}
+  .omni p{color:#B8BEC8;font-size:16px;margin-top:14px}
+  .omni-tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+  .omni-tags span{font-size:13px;font-weight:600;border:1px solid #2C333E;border-radius:30px;padding:7px 14px;color:#E7EAEF}
+  .omni-card{background:#161B22;border:1px solid #262D38;border-radius:18px;padding:24px}
+  .omni-card .row{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:1px solid #232A34}
+  .omni-card .row:last-child{border:none}
+  .omni-card .ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:17px;flex:none}
+  .omni-card .row b{font-size:14.5px;color:#fff;display:block}
+  .omni-card .row span{font-size:12.5px;color:#8B93A0}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{position:relative;padding:26px;border:1px solid var(--line);border-radius:18px;background:#fff}
+  .step .num{font-family:'Space Grotesk';font-weight:700;font-size:14px;width:34px;height:34px;border-radius:10px;
+    background:var(--accent);color:#fff;display:grid;place-items:center;margin-bottom:16px;transition:background .3s}
+  .step h3{font-size:18px;font-weight:600;margin-bottom:7px}
+  .step p{font-size:14px;color:var(--ink-soft)}
+
+  .lb{border:1px solid var(--line);border-radius:20px;background:#fff;overflow:hidden;box-shadow:var(--shadow)}
+  .lb-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line);background:var(--paper)}
+  .lb-head b{font-family:'Space Grotesk';font-weight:700;font-size:16px}
+  .lb-head .filt{display:flex;gap:7px}
+  .lb-head .filt span{font-size:12px;font-weight:600;padding:5px 11px;border-radius:8px;border:1px solid var(--line);color:var(--muted);cursor:pointer}
+  .lb-head .filt span.on{background:var(--creator);color:#fff;border-color:var(--creator)}
+  .lbr{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line)}
+  .lbr:last-child{border:none}
+  .lbr .rk{font-family:'Space Grotesk';font-weight:700;font-size:15px;width:26px;color:var(--muted)}
+  .lbr .rk.top{color:var(--gold-deep)}
+  .lbr .av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#15B8A6,#3dd6c4);
+    display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;flex:none;font-family:'Space Grotesk'}
+  .lbr .hn{font-weight:600;font-size:14.5px}
+  .lbr .ni{font-size:12px;color:var(--muted)}
+  .lbr .ps{margin-left:auto;display:flex;gap:5px}
+  .lbr .ps .pp{width:18px;height:18px;border-radius:5px;display:grid;place-items:center;font-size:9px;color:#fff}
+  .lbr .sc{font-family:'JetBrains Mono';font-weight:700;font-size:17px;color:var(--creator-deep);width:34px;text-align:right}
+
+  .choose{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .pcard{border:1px solid var(--line);border-radius:20px;background:#fff;padding:28px;display:flex;flex-direction:column}
+  .pcard.feat{border:2px solid var(--accent);box-shadow:var(--shadow-lg)}
+  .pcard .pt{font-family:'Space Grotesk';font-weight:700;font-size:19px}
+  .pcard .pd{font-size:13.5px;color:var(--muted);margin:6px 0 18px;min-height:38px}
+  .pcard .pp{font-family:'Space Grotesk';font-weight:700;font-size:30px;margin-bottom:2px}
+  .pcard .pp small{font-size:14px;color:var(--muted);font-weight:500}
+  .pcard ul{list-style:none;display:grid;gap:10px;margin:18px 0 22px}
+  .pcard li{font-size:13.5px;display:flex;gap:9px;align-items:flex-start;color:var(--ink-soft)}
+  .pcard li:before{content:"✓";color:var(--accent-deep);font-weight:700;flex:none}
+  .pcard .btn{margin-top:auto;justify-content:center}
+  .pill-feat{align-self:flex-start;font-size:11px;font-weight:700;color:#fff;background:var(--accent);padding:4px 11px;border-radius:20px;margin-bottom:12px}
+
+  .finalcta{background:linear-gradient(135deg,var(--gig),var(--creator));border-radius:26px;padding:58px 40px;text-align:center;color:#fff}
+  .finalcta h2{color:#fff;font-size:clamp(28px,3.8vw,42px)}
+  .finalcta p{color:rgba(255,255,255,.9);font-size:17px;margin:14px auto 28px;max-width:540px}
+  .finalcta .btn-solid{background:#fff;color:var(--ink)}
+  .finalcta .btn-solid:hover{background:var(--paper)}
+
+  footer{border-top:1px solid var(--line);padding:54px 0 30px;margin-top:24px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px}
+  .foot-grid p{font-size:13.5px;color:var(--muted);margin-top:12px;max-width:280px}
+  .foot-col h4{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-bottom:14px}
+  .foot-col a{display:block;font-size:13.5px;color:var(--ink-soft);margin-bottom:9px}
+  .foot-col a:hover{color:var(--ink)}
+  .foot-bot{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);flex-wrap:wrap;gap:10px}
+
+  /* home ranking preview */
+  .rank-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+  .rtab{display:flex;align-items:center;gap:9px;font-family:'Space Grotesk';font-weight:600;font-size:14px;
+    cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+    padding:10px 16px;border-radius:12px;transition:.2s}
+  .rtab:hover{border-color:var(--c);color:var(--ink);transform:translateY(-1px)}
+  .rtab .gi{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;
+    color:#fff;font-weight:700;flex:none;background:var(--c)}
+  .rtab .rank-no{font-family:'JetBrains Mono';font-size:11px;color:var(--muted);font-weight:700}
+  .rtab.on{color:#fff;background:var(--c);border-color:var(--c);box-shadow:0 6px 18px color-mix(in srgb,var(--c) 35%,transparent)}
+  .rtab.on .gi{background:rgba(255,255,255,.22)}
+  .rtab.on .rank-no{color:rgba(255,255,255,.75)}
+  .rtab.main:after{content:"UTAMA";font-family:'Inter';font-size:9px;font-weight:700;letter-spacing:.05em;
+    background:var(--gold);color:#fff;padding:2px 6px;border-radius:6px;margin-left:2px}
+  .rtab.main.on:after{background:rgba(255,255,255,.25)}
+
+  .rank-filter{display:flex;align-items:center;gap:14px;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap}
+  .filt-group{display:flex;gap:7px;flex-wrap:wrap}
+  .chip{font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:9px;border:1px solid var(--line);
+    color:var(--muted);background:#fff;cursor:pointer;transition:.16s}
+  .chip:hover{color:var(--ink)}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .ctx-note{font-size:12.5px;color:var(--muted)}
+  .ctx-note b{color:var(--ink)}
+
+  .podium{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:14px;align-items:end;margin-bottom:26px}
+  .pod{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 16px;text-align:center;position:relative;transition:.25s}
+  .pod:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+  .pod.first{border:2px solid var(--gold);padding-top:30px;box-shadow:0 18px 44px rgba(232,163,61,.22)}
+  .pod .medal{position:absolute;top:-15px;left:50%;transform:translateX(-50%);width:34px;height:34px;
+    border-radius:50%;display:grid;place-items:center;font-size:16px;border:3px solid var(--paper)}
+  .pod.first .medal{background:var(--gold);color:#fff}
+  .pod.second .medal{background:#C0C6CF;color:#fff}
+  .pod.third .medal{background:#D9925A;color:#fff}
+  .pod .pav{width:62px;height:62px;border-radius:50%;margin:6px auto 12px;display:grid;place-items:center;
+    color:#fff;font-weight:700;font-family:'Space Grotesk';font-size:22px}
+  .pod.first .pav{width:74px;height:74px;font-size:26px}
+  .pod .ph{font-weight:600;font-size:15px}
+  .pod .pn{font-size:12px;color:var(--muted);margin-bottom:10px}
+  .pod .psc{font-family:'JetBrains Mono';font-weight:700;font-size:30px;color:var(--creator-deep)}
+  .pod.first .psc{font-size:38px}
+  .pod .psc small{font-size:13px;color:var(--muted);font-weight:500}
+  .pod .pp-row{display:flex;gap:4px;justify-content:center;margin-top:9px}
+  .pp{width:18px;height:18px;border-radius:5px;display:grid;place-items:center;font-size:9px;color:#fff;font-weight:700}
+
+  .board{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+  .board-head{display:grid;grid-template-columns:54px 1fr 150px 110px;gap:12px;padding:13px 22px;
+    background:var(--paper-2);font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .board-head .ta-r{text-align:right}
+  .brow{display:grid;grid-template-columns:54px 1fr 150px 110px;gap:12px;align-items:center;
+    padding:14px 22px;border-top:1px solid var(--line);transition:.14s;cursor:pointer}
+  .brow:hover{background:var(--paper)}
+  .brow .rk{font-family:'Space Grotesk';font-weight:700;font-size:16px;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .brow .rk .delta{font-size:10px;font-weight:700}
+  .delta.up{color:var(--creator-deep)} .delta.down{color:#D14343} .delta.flat{color:var(--muted)}
+  .who{display:flex;align-items:center;gap:13px;min-width:0}
+  .who .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;
+    font-weight:700;font-family:'Space Grotesk';font-size:16px;flex:none}
+  .who .hn{font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .who .ni{font-size:12px;color:var(--muted)}
+  .who .vbadge{font-size:9px;font-weight:700;color:var(--creator-deep);background:color-mix(in srgb,var(--creator) 13%,#fff);
+    padding:2px 6px;border-radius:5px;margin-left:6px;vertical-align:middle}
+  .reach{font-size:12px;color:var(--muted)}
+  .scorecell{text-align:right;display:flex;align-items:center;justify-content:flex-end;gap:10px}
+  .scorecell .bar{width:46px;height:6px;background:var(--paper-2);border-radius:4px;overflow:hidden}
+  .scorecell .bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--creator),#3dd6c4);width:0;transition:width .8s ease}
+  .scorecell .v{font-family:'JetBrains Mono';font-weight:700;font-size:18px;color:var(--creator-deep);width:30px}
+
+  .threshold{display:flex;align-items:center;gap:12px;justify-content:center;text-align:center;
+    margin:22px auto 0;max-width:560px;font-size:13.5px;color:var(--muted);
+    background:#fff;border:1px dashed var(--line);border-radius:14px;padding:16px 20px}
+  .threshold b{color:var(--ink)}
+
+  .method{margin-top:30px;background:var(--ink);color:var(--paper);border-radius:22px;padding:38px}
+  .method h3{color:#fff;font-size:22px;margin-bottom:8px}
+  .method h2{color:#fff;font-size:22px;margin-bottom:8px}
+  .method p{color:#B8BEC8;font-size:14.5px;max-width:560px}
+  .method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+  .mcard{background:#161B22;border:1px solid #262D38;border-radius:14px;padding:18px}
+  .mcard .w{font-family:'JetBrains Mono';font-weight:700;font-size:13px;color:var(--gold);margin-bottom:5px}
+  .mcard b{font-size:14px;color:#fff;display:block;margin-bottom:3px}
+  .mcard span{font-size:12.5px;color:#8B93A0}
+
+  .ratewrap{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+  .rate-explain{display:grid;gap:14px}
+  .rstep{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+  .rstep .ri{width:40px;height:40px;border-radius:11px;flex:none;display:grid;place-items:center;
+    font-size:18px;color:#fff;background:var(--creator)}
+  .rstep.alt .ri{background:var(--gig)}
+  .rstep.gold .ri{background:var(--gold)}
+  .rstep b{font-size:15px;display:block;margin-bottom:3px}
+  .rstep p{font-size:13.5px;color:var(--ink-soft);margin:0}
+
+  .ratecard{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);
+    padding:24px;display:flex;flex-direction:column}
+  .rc-top{display:flex;align-items:center;gap:13px;margin-bottom:6px}
+  .rc-top .av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#E8A33D,#f0c068);
+    display:grid;place-items:center;color:#fff;font-weight:700;font-family:'Space Grotesk';font-size:18px;flex:none}
+  .rc-top b{font-size:15px;display:block}
+  .rc-top span{font-size:12.5px;color:var(--muted)}
+  .rc-idx{margin-left:auto;text-align:right}
+  .rc-idx .v{font-family:'JetBrains Mono';font-weight:700;font-size:22px;color:var(--creator-deep);line-height:1}
+  .rc-idx .l{font-size:10px;color:var(--muted);font-weight:600}
+  .rc-suggest{font-size:12px;color:var(--creator-deep);font-weight:600;background:color-mix(in srgb,var(--creator) 12%,#fff);
+    border-radius:9px;padding:9px 12px;margin:16px 0 6px;display:flex;align-items:center;gap:7px}
+  .rc-line{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+  .rc-line:last-of-type{border:none}
+  .rc-line .lbl{font-size:13.5px;font-weight:500}
+  .rc-line .lbl small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+  .rc-price{display:flex;align-items:center;gap:8px}
+  .rc-price .amt{font-family:'Space Grotesk';font-weight:700;font-size:16px}
+  .rc-price .edit{font-size:10px;color:var(--gig);font-weight:700;border:1px solid var(--line);
+    border-radius:6px;padding:3px 7px;cursor:pointer}
+  .rc-promo{margin-top:16px;background:var(--ink);color:#fff;border-radius:13px;padding:14px 16px}
+  .rc-promo .pr-row{display:flex;align-items:center;justify-content:space-between;font-size:13px}
+  .rc-promo .pr-row+.pr-row{margin-top:8px}
+  .rc-promo .strike{color:#8B93A0;text-decoration:line-through;font-size:12.5px}
+  .rc-promo .final{font-family:'Space Grotesk';font-weight:700;font-size:20px;color:var(--gold)}
+  .rc-promo .tagp{font-size:10px;font-weight:700;background:var(--gold);color:#fff;padding:3px 8px;border-radius:6px}
+
+  .feemodel{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:14px}
+  .feecard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;text-align:center}
+  .feecard .fi{width:48px;height:48px;border-radius:13px;margin:0 auto 14px;display:grid;place-items:center;font-size:22px;color:#fff}
+  .feecard b{font-family:'Space Grotesk';font-size:17px;display:block;margin-bottom:6px}
+  .feecard .big{font-family:'Space Grotesk';font-weight:700;font-size:28px;margin:6px 0}
+  .feecard p{font-size:13px;color:var(--ink-soft)}
+  .feenote{text-align:center;font-size:13px;color:var(--muted);margin-top:18px}
+  .feenote b{color:var(--ink)}
+
+  /* ======================== CARTA PAGE STYLES ======================== */
+  .carta-header{padding:46px 0 8px;text-align:center}
+  .carta-header .eyebrow .dot{background:var(--creator);box-shadow:0 0 0 4px color-mix(in srgb,var(--creator) 22%,transparent)}
+  .carta-header .eyebrow{color:var(--creator-deep)}
+  h1.carta-title{font-size:clamp(32px,4.6vw,50px);font-weight:700;margin:18px 0 12px}
+  .carta-title .grad{background:linear-gradient(135deg,var(--creator),var(--gig));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .carta-lead{font-size:16.5px;color:var(--ink-soft);max-width:560px;margin:0 auto}
+
+  .tabs-wrap{position:sticky;top:66px;z-index:40;background:rgba(250,248,244,.92);
+    backdrop-filter:blur(10px);padding:18px 0 14px;border-bottom:1px solid var(--line);margin-top:30px}
+  .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .tab{display:flex;align-items:center;gap:9px;font-family:'Space Grotesk';font-weight:600;font-size:14px;
+    cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+    padding:10px 16px;border-radius:12px;transition:.2s;position:relative}
+  .tab:hover{border-color:var(--c);color:var(--ink);transform:translateY(-1px)}
+  .tab .gi{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;
+    color:#fff;font-weight:700;flex:none;background:var(--c)}
+  .tab .rank-no{font-family:'JetBrains Mono';font-size:11px;color:var(--muted);font-weight:700}
+  .tab.on{color:#fff;background:var(--c);border-color:var(--c);box-shadow:0 6px 18px color-mix(in srgb,var(--c) 35%,transparent)}
+  .tab.on .gi{background:rgba(255,255,255,.22)}
+  .tab.on .rank-no{color:rgba(255,255,255,.75)}
+  .tab.main:after{content:"UTAMA";font-family:'Inter';font-size:9px;font-weight:700;letter-spacing:.05em;
+    background:var(--gold);color:#fff;padding:2px 6px;border-radius:6px;margin-left:2px}
+  .tab.main.on:after{background:rgba(255,255,255,.25)}
+
+  .filterbar{display:flex;align-items:center;gap:14px;justify-content:space-between;
+    margin:24px 0 18px;flex-wrap:wrap}
+
+  /* carta board full rows */
+  .carta-board .row{display:grid;grid-template-columns:54px 1fr 150px 110px;gap:12px;align-items:center;
+    padding:14px 22px;border-top:1px solid var(--line);transition:.14s;cursor:pointer}
+  .carta-board .row:hover{background:var(--paper)}
+  .carta-board .row .rk{font-family:'Space Grotesk';font-weight:700;font-size:16px;color:var(--muted);display:flex;align-items:center;gap:6px}
+
+  .carta-method{margin-top:44px;background:var(--ink);color:var(--paper);border-radius:22px;padding:38px}
+  .carta-method h2{color:#fff;font-size:24px;margin-bottom:8px}
+  .carta-method p{color:#B8BEC8;font-size:14.5px;max-width:560px}
+
+  .carta-footer{border-top:1px solid var(--line);padding:34px 0;margin-top:50px;text-align:center;
+    font-size:12.5px;color:var(--muted)}
+
+  @media(max-width:920px){
+    .hero-grid,.engines,.omni,.foot-grid{grid-template-columns:1fr}
+    .steps,.choose{grid-template-columns:1fr}
+    .nav-links{display:none}
+    .panel{order:-1}
+    .trust{gap:24px}
+    .podium{grid-template-columns:1fr;gap:10px}
+    .ratewrap{grid-template-columns:1fr}
+    .feemodel{grid-template-columns:1fr}
+    .pod.first{order:-1}
+    .board-head,.brow,.carta-board .row{grid-template-columns:40px 1fr 78px}
+    .board-head .col-reach,.brow .reach,.carta-board .row .reach{display:none}
+    .method-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="ann">🎉 Satu platform untuk semua — upah <b>Freelancer</b> atau <b>Content Creator</b> bertauliah. <a href="#" onclick="goPage('home');return false;">Daftar percuma →</a></div>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" onclick="goPage('home')"><span class="mark">W</span>Wiradigital</a>
+    <div class="nav-links">
+      <a id="navHome" onclick="goPage('home')" class="active">Laman Utama</a>
+      <a id="navEngines" onclick="goPage('home','engines')">Content Creator & Freelancer</a>
+      <a id="navCarta" onclick="goPage('carta')">Carta Creator</a>
+      <a id="navHow" onclick="goPage('home','how')">Cara Kerja</a>
+      <a id="navChoose" onclick="goPage('home','choose')">Cara Upah</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#" class="btn btn-ghost">Log Masuk</a>
+      <a href="#" class="btn btn-accent" id="navCta">Daftar Percuma 🚀</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ======================================================= -->
+<!-- PAGE: HOME                                               -->
+<!-- ======================================================= -->
+<div id="pageHome" class="page active">
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>🇲🇾 Platform Freelancer + Content Creator #1 Malaysia</span>
+      <h1 class="hero-h">Upah <span class="sw" id="swWord">freelancer berbakat</span>.<br>Satu platform, semua bakat.</h1>
+      <p class="hero-sub" id="heroSub">Pemilik bisnes upah freelancer untuk siapkan kerja, atau upah content creator bertauliah untuk kempen jenama. Pembayaran escrow selamat dari mula hingga siap.</p>
+
+      <div style="margin-top:26px">
+        <div class="modeswitch" id="modeswitch">
+          <span class="slider" id="slider"></span>
+          <button class="on" data-mode="gig"><span class="ic">💼</span> Upah Freelancer</button>
+          <button data-mode="creator"><span class="ic">⭐</span> Upah Content Creator</button>
+        </div>
+        <p class="switch-cap" id="switchCap">Pasaran gaya Fiverr/Upwork — cari freelancer ikut kemahiran, harga & ulasan.</p>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#" class="btn btn-accent btn-lg" id="primaryCta">Jelajah Pasaran</a>
+        <a href="#" class="btn btn-ghost btn-lg" onclick="goPage('home','engines');return false;">Lihat cara ia berfungsi →</a>
+      </div>
+
+      <div class="trust">
+        <div><div class="n">50K+</div><div class="l">Freelancer & Content Creator</div></div>
+        <div><div class="n">RM 12J+</div><div class="l">Nilai Urus Niaga Diproses</div></div>
+        <div><div class="n">5</div><div class="l">Platform Disokong</div></div>
+        <div><div class="n">4.8 ⭐</div><div class="l">Penilaian Platform</div></div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel">
+      <div id="gigView">
+        <div class="panel-head"><span class="pip"></span> PASARAN FREELANCER · Terpilih</div>
+        <div class="gigcard">
+          <div class="gig-thumb">🎨</div>
+          <div class="gig-meta"><b>Logo Design Premium</b><span>Razif Kreasi · 5.0 (312)</span></div>
+          <div class="gig-price"><div class="p">RM 200</div><div class="s">🔒 Escrow</div></div>
+        </div>
+        <div class="gigcard">
+          <div class="gig-thumb" style="background:linear-gradient(135deg,#5B5BD6,#7c7cf0)">💻</div>
+          <div class="gig-meta"><b>UI/UX — Mobile & Web</b><span>Amirul Hafiz · 5.0 (189)</span></div>
+          <div class="gig-price"><div class="p">RM 300</div><div class="s">🔒 Escrow</div></div>
+        </div>
+        <div class="gigcard" style="margin-bottom:0">
+          <div class="gig-thumb" style="background:linear-gradient(135deg,#4848B8,#6a6ae0)">📣</div>
+          <div class="gig-meta"><b>Pengurusan Media Sosial</b><span>Nadia Studio · 4.9 (74)</span></div>
+          <div class="gig-price"><div class="p">RM 450</div><div class="s">🔒 Escrow</div></div>
+        </div>
+      </div>
+
+      <div class="score-demo" id="creatorView">
+        <div class="panel-head"><span class="pip" style="background:var(--creator)"></span> SKOR CONTENT CREATOR · Audit Bertauliah</div>
+        <div class="score-top">
+          <div class="ava">A</div>
+          <div><b>@aiman.creates</b><span>Gaya Hidup · Selangor</span></div>
+          <div class="verified">✓ Disahkan</div>
+        </div>
+        <div class="bignum"><span class="v" id="scoreNum">0</span><span class="o">/100</span><span class="tag">Wira Index</span></div>
+        <div class="meter"><i id="meterFill"></i></div>
+        <div class="plats">
+          <span class="plat"><span class="pd" style="background:#000">⊚</span>Threads 88</span>
+          <span class="plat"><span class="pd" style="background:#E1306C">◉</span>IG 82</span>
+          <span class="plat"><span class="pd" style="background:#1877F2">f</span>FB 71</span>
+          <span class="plat"><span class="pd" style="background:#000">♪</span>TikTok 90</span>
+          <span class="plat"><span class="pd" style="background:#111">𝕏</span>X 64</span>
+        </div>
+        <div class="factors">
+          <div class="frow"><span class="fl">Kualiti Interaksi</span><span class="fbar"><i data-w="92%"></i></span><span class="fv">92</span></div>
+          <div class="frow"><span class="fl">Konsistensi</span><span class="fbar"><i data-w="78%"></i></span><span class="fv">78</span></div>
+          <div class="frow"><span class="fl">Momentum</span><span class="fbar"><i data-w="85%"></i></span><span class="fv">85</span></div>
+          <div class="frow"><span class="fl">Ketulenan</span><span class="fbar"><i data-w="96%"></i></span><span class="fv">96</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- CONTENT CREATOR & FREELANCER -->
+<section class="blk" id="engines">
+  <div class="wrap">
+    <div class="sec-head-row">
+      <div>
+        <div class="sec-eyebrow">Content Creator & Freelancer, satu akaun</div>
+        <h2 class="sec-h">Pilih apa yang bisnes anda perlukan</h2>
+        <p class="sec-lead">Sesetengah kerja perlukan tangan pakar. Sesetengah kempen perlukan suara berpengaruh. Wiradigital beri kedua-duanya — guna satu, atau guna kedua-duanya.</p>
+      </div>
+    </div>
+    <div class="engines">
+      <div class="engine gig">
+        <span class="badge">💼 Upah Freelancer</span>
+        <h3>Upah freelancer untuk siapkan kerja</h3>
+        <p>Pasaran perkhidmatan digital — reka bentuk, web, video, penulisan & lebih. Tempah pakej harga tetap atau buka projek untuk bidaan.</p>
+        <ul>
+          <li><span class="ck">✓</span> Katalog perkhidmatan harga tetap + papan projek bidaan</li>
+          <li><span class="ck">✓</span> Tahap Wira & portfolio yang disahkan</li>
+          <li><span class="ck">✓</span> Bayaran escrow — dilepaskan hanya bila anda berpuas hati</li>
+          <li><span class="ck">✓</span> 9 kategori perkhidmatan digital</li>
+        </ul>
+      </div>
+      <div class="engine creator">
+        <span class="badge">⭐ Upah Content Creator</span>
+        <h3>Upah content creator bertauliah untuk kempen</h3>
+        <p>Setiap content creator diaudit merentas 5 platform → satu skor 0–100 yang difahami jenama. Pilih ikut Wira Index, niche, kadar & lokasi.</p>
+        <ul>
+          <li><span class="ck">✓</span> Skor merentas IG, FB Page, TikTok, X & Threads</li>
+          <li><span class="ck">✓</span> Audit disahkan melalui API rasmi (bukan agakan)</li>
+          <li><span class="ck">✓</span> Creator tetapkan upah sendiri — bayar sekali, tiada langganan</li>
+          <li><span class="ck">✓</span> Kempen + escrow + AI Coach untuk naikkan skor</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="omni" style="margin-top:24px">
+      <div>
+        <div class="sec-eyebrow" style="color:var(--gold)">Serba Lengkap</div>
+        <h2>Satu syarikat. Satu papan pemuka. Semua bakat digital.</h2>
+        <p>Agensi & jenama urus kerja freelancer dan kempen content creator di tempat yang sama — satu bil, satu escrow, satu pasukan. Tukar antara keduanya bila-bila masa.</p>
+        <div class="omni-tags">
+          <span>Akaun Agensi</span><span>Berbilang Klien</span><span>Escrow Bersepadu</span>
+          <span>SST & MyInvois</span><span>FPX / DuitNow</span><span>Patuh PDPA</span>
+        </div>
+      </div>
+      <div class="omni-card">
+        <div class="row"><div class="ico" style="background:#5B5BD6">💼</div><div><b>3 kerja freelancer aktif</b><span>Reka bentuk, web, video — escrow ditahan</span></div></div>
+        <div class="row"><div class="ico" style="background:#15B8A6">⭐</div><div><b>2 kempen content creator</b><span>8 creator · jangkauan 420K · diluluskan</span></div></div>
+        <div class="row"><div class="ico" style="background:#E8A33D">📊</div><div><b>1 laporan klien</b><span>Atribusi penuh merentas kedua-dua perkhidmatan</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="blk" id="how" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="sec-head-row">
+      <div>
+        <div class="sec-eyebrow" id="howEyebrow">Mudah & selamat</div>
+        <h2 class="sec-h" id="howTitle">Bagaimana Upah Freelancer berfungsi?</h2>
+      </div>
+      <div class="modeswitch" id="howSwitch" style="margin-bottom:4px">
+        <span class="slider" id="howSlider"></span>
+        <button class="on" data-mode="gig"><span class="ic">💼</span> Freelancer</button>
+        <button data-mode="creator"><span class="ic">⭐</span> Content Creator</button>
+      </div>
+    </div>
+    <div class="steps" id="howSteps"></div>
+  </div>
+</section>
+
+<!-- LEADERBOARD PREVIEW -->
+<section class="blk" id="leaderboard">
+  <div class="wrap">
+    <div class="sec-head-row">
+      <div>
+        <div class="sec-eyebrow" style="color:var(--creator-deep)">Carta Content Creator MY</div>
+        <h2 class="sec-h">Skor sebenar. Disusun. Terbuka.</h2>
+        <p class="sec-lead">Kedudukan content creator bertauliah merentas 5 platform. Pilih platform — atau lihat <b>Wira Index</b> gabungan, carta utama kami.</p>
+      </div>
+      <a href="#" onclick="goPage('carta');return false;" class="btn btn-creator">Lihat carta penuh →</a>
+    </div>
+
+    <div class="rank-tabs" id="rankTabs">
+      <button class="rtab" data-key="fb"      style="--c:var(--fb)"><span class="rank-no">01</span><span class="gi">f</span> FB Page</button>
+      <button class="rtab" data-key="ig"      style="--c:var(--ig)"><span class="rank-no">02</span><span class="gi">◉</span> Instagram</button>
+      <button class="rtab" data-key="tiktok"  style="--c:var(--tt)"><span class="rank-no">03</span><span class="gi">♪</span> TikTok</button>
+      <button class="rtab" data-key="x"       style="--c:var(--xx)"><span class="rank-no">04</span><span class="gi">𝕏</span> X</button>
+      <button class="rtab" data-key="threads" style="--c:var(--th)"><span class="rank-no">05</span><span class="gi">⊚</span> Threads</button>
+      <button class="rtab main on" data-key="all" style="--c:var(--creator)"><span class="rank-no">06</span><span class="gi">★</span> Semua</button>
+    </div>
+
+    <div class="rank-filter">
+      <div class="filt-group" id="rankNiche">
+        <span class="chip on">Semua niche</span>
+        <span class="chip">Gaya Hidup</span><span class="chip">Teknologi</span>
+        <span class="chip">Makanan</span><span class="chip">Pelancongan</span><span class="chip">Kesihatan</span>
+      </div>
+      <div class="ctx-note" id="rankCtx"><b>Wira Index</b> · gabungan berwajaran 5 platform</div>
+    </div>
+
+    <div class="podium" id="rankPodium"></div>
+
+    <div class="board">
+      <div class="board-head">
+        <span>#</span><span>Content Creator</span><span class="col-reach">Jangkauan</span><span class="ta-r">Skor</span>
+      </div>
+      <div id="rankRows"></div>
+    </div>
+
+    <div class="threshold">
+      🔒 Hanya skor bertauliah <b>50 ke atas</b> dipaparkan di carta terbuka — nama pengguna &amp; skor sahaja. Skor di bawah 50 kekal peribadi; audit semula bila-bila masa selepas menambah baik.
+    </div>
+
+    <div class="method">
+      <h3>Bagaimana skor dikira?</h3>
+      <p>Setiap audit bertauliah diambil daripada API rasmi platform — bukan agakan. Skor 0–100 dipecahkan kepada 6 faktor yang boleh ditambah baik oleh content creator.</p>
+      <div class="method-grid">
+        <div class="mcard"><div class="w">30%</div><b>Kualiti Interaksi</b><span>Suka, komen, kongsi, simpan ÷ jangkauan</span></div>
+        <div class="mcard"><div class="w">15%</div><b>Jangkauan Asas</b><span>Saiz audiens (log, dinormal ikut niche)</span></div>
+        <div class="mcard"><div class="w">15%</div><b>Konsistensi</b><span>Kekerapan menyiar 30–90 hari</span></div>
+        <div class="mcard"><div class="w">15%</div><b>Momentum</b><span>Trend pertumbuhan pengikut & interaksi</span></div>
+        <div class="mcard"><div class="w">15%</div><b>Kedalaman Kandungan</b><span>Nisbah komen, kelajuan balasan, kongsi</span></div>
+        <div class="mcard"><div class="w">10%</div><b>Ketulenan</b><span>Semakan anomali & corak bot</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RATE CARD / PRICING -->
+<section class="blk" id="choose" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="sec-head-row">
+      <div>
+        <div class="sec-eyebrow">Cara upah ditetapkan</div>
+        <h2 class="sec-h">Tiada langganan bulanan. Bayar sekali sahaja.</h2>
+        <p class="sec-lead">Content creator & freelancer tetapkan upah mereka sendiri untuk setiap kerja. Anda bayar sekali (one-time) untuk setiap upahan — tiada caj berulang.</p>
+      </div>
+    </div>
+
+    <div class="ratewrap">
+      <div class="rate-explain">
+        <div class="rstep">
+          <div class="ri">✍️</div>
+          <div><b>Content creator tetapkan upah sendiri</b><p>Setiap content creator & freelancer menentukan kadar mereka sendiri bagi setiap jenis kerja — post, video, kempen atau pakej perkhidmatan.</p></div>
+        </div>
+        <div class="rstep alt">
+          <div class="ri">📊</div>
+          <div><b>Platform cadangkan kadar ikut ranking</b><p>Berdasarkan Wira Index mereka, platform cadangkan julat kadar yang berpatutan. Ia hanya cadangan — content creator bebas ubah balik ke harga pilihan mereka.</p></div>
+        </div>
+        <div class="rstep gold">
+          <div class="ri">🎁</div>
+          <div><b>Diskaun promosi platform</b><p>Semasa promosi platform, diskaun dikenakan ke atas kadar dan <b>client perlu mengikutinya</b> — content creator tetap dibayar penuh, platform menanggung diskaun.</p></div>
+        </div>
+      </div>
+
+      <div class="ratecard">
+        <div class="rc-top">
+          <div class="av">A</div>
+          <div><b>@aiman.creates</b><span>Teknologi · Selangor</span></div>
+          <div class="rc-idx"><div class="v">90</div><div class="l">WIRA INDEX</div></div>
+        </div>
+        <div class="rc-suggest">💡 Cadangan platform untuk Index 90: <b>RM 850 – RM 1,400</b></div>
+        <div class="rc-line">
+          <div class="lbl">1 Video Hero<small>TikTok + Reels</small></div>
+          <div class="rc-price"><span class="amt">RM 1,200</span><span class="edit">Ubah</span></div>
+        </div>
+        <div class="rc-line">
+          <div class="lbl">3 Post Kempen<small>IG + FB + Threads</small></div>
+          <div class="rc-price"><span class="amt">RM 750</span><span class="edit">Ubah</span></div>
+        </div>
+        <div class="rc-line">
+          <div class="lbl">1 Pakej Penuh<small>Video + 3 post + stories</small></div>
+          <div class="rc-price"><span class="amt">RM 1,800</span><span class="edit">Ubah</span></div>
+        </div>
+        <div class="rc-promo">
+          <div class="pr-row"><span>Pakej Penuh (kadar creator)</span><span class="strike">RM 1,800</span></div>
+          <div class="pr-row"><span><span class="tagp">PROMO −15%</span> ditanggung platform</span><span class="final">RM 1,530</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feemodel">
+      <div class="feecard">
+        <div class="fi" style="background:var(--creator)">🚀</div>
+        <b>Sertai Percuma</b>
+        <div class="big">RM 0</div>
+        <p>Daftar, jelajah pasaran, lihat carta & semak skor — tiada bayaran masuk, tiada langganan.</p>
+      </div>
+      <div class="feecard">
+        <div class="fi" style="background:var(--gig)">🤝</div>
+        <b>Bayar Setiap Upahan</b>
+        <div class="big">Sekali sahaja</div>
+        <p>Anda bayar kadar yang ditetapkan content creator atau freelancer — sekali, untuk kerja itu sahaja. Tiada caj bulanan.</p>
+      </div>
+      <div class="feecard">
+        <div class="fi" style="background:var(--gold)">🔒</div>
+        <b>Yuran Platform + Escrow</b>
+        <div class="big">Telus</div>
+        <p>Yuran platform kecil ditambah pada setiap urus niaga. Dana ditahan dalam escrow & dilepaskan hanya bila kerja diluluskan.</p>
+      </div>
+    </div>
+    <p class="feenote">💡 <b>Tiada upah bulanan.</b> Setiap content creator & freelancer dibayar sekali bagi setiap kerja yang diupah — mudah, telus, dan adil untuk kedua-dua pihak.</p>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="blk" id="daftar">
+  <div class="wrap">
+    <div class="finalcta">
+      <h2>Sedia untuk bermula?</h2>
+      <p>Sertai 50,000+ freelancer, content creator & jenama yang mempercayai Wiradigital — satu platform untuk semua bakat digital Malaysia.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a href="#" class="btn btn-solid btn-lg">Daftar Percuma 🚀</a>
+        <a href="#" class="btn btn-ghost btn-lg" onclick="goPage('carta');return false;" style="color:#fff;border:1px solid rgba(255,255,255,.4)">Semak carta creator →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="logo" onclick="goPage('home');return false;"><span class="mark">W</span>Wiradigital</a>
+        <p>Platform ekonomi gig digital + pasaran content creator Malaysia. Menghubungkan freelancer, content creator & jenama tempatan.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Platform</h4>
+        <a href="#">Pasaran Freelancer</a><a href="#">Pasaran Content Creator</a>
+        <a href="#" onclick="goPage('carta');return false;">Carta Content Creator</a><a href="#">Struktur Yuran</a>
+      </div>
+      <div class="foot-col">
+        <h4>Peranan</h4>
+        <a href="#">Jadi Freelancer</a><a href="#">Jadi Content Creator</a>
+        <a href="#">Jadi Agensi</a><a href="#">Jadi Afiliasi</a>
+      </div>
+      <div class="foot-col">
+        <h4>Sokongan</h4>
+        <a href="#">Dasar Privasi (PDPA)</a><a href="#">Dasar Bayaran Balik</a>
+        <a href="#">Penyelesaian Pertikaian</a><a href="#">support@wiradigital.my</a>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© 2026 Wiradigital. Hak Cipta Terpelihara.</span>
+      <span>Dibina dengan ❤️ di Malaysia 🇲🇾</span>
+    </div>
+  </div>
+</footer>
+
+</div><!-- end pageHome -->
+
+<!-- ======================================================= -->
+<!-- PAGE: CARTA CREATOR (from wiradigital-ranking.html)     -->
+<!-- ======================================================= -->
+<div id="pageCarta" class="page">
+
+<header class="carta-header">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>🇲🇾 Carta Creator Malaysia</span>
+    <h1 class="carta-title">Skor sebenar. Disusun. <span class="grad">Awam.</span></h1>
+    <p class="carta-lead">Ranking creator bertauliah merentas 5 platform. Pilih platform di bawah — atau lihat <b>Wira Index</b> gabungan, carta utama kami.</p>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <div class="wrap">
+    <div class="tabs" id="cartaTabs">
+      <button class="tab" data-key="fb"      style="--c:var(--fb)"><span class="rank-no">01</span><span class="gi">f</span> FB Page</button>
+      <button class="tab" data-key="ig"      style="--c:var(--ig)"><span class="rank-no">02</span><span class="gi">◉</span> Instagram</button>
+      <button class="tab" data-key="tiktok"  style="--c:var(--tt)"><span class="rank-no">03</span><span class="gi">♪</span> TikTok</button>
+      <button class="tab" data-key="x"       style="--c:var(--xx)"><span class="rank-no">04</span><span class="gi">𝕏</span> X</button>
+      <button class="tab" data-key="threads" style="--c:var(--th)"><span class="rank-no">05</span><span class="gi">⊚</span> Threads</button>
+      <button class="tab main on" data-key="all" style="--c:var(--creator)"><span class="rank-no">06</span><span class="gi">★</span> Semua</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" style="padding-top:8px">
+  <div class="filterbar">
+    <div class="filt-group" id="cartaNiche">
+      <span class="chip on">Semua niche</span>
+      <span class="chip">Gaya Hidup</span>
+      <span class="chip">Teknologi</span>
+      <span class="chip">Makanan</span>
+      <span class="chip">Pelancongan</span>
+      <span class="chip">Kesihatan</span>
+    </div>
+    <div class="ctx-note" id="cartaCtxNote"><b>Wira Index</b> · gabungan berwajaran 5 platform</div>
+  </div>
+
+  <div class="podium" id="cartaPodium"></div>
+
+  <div class="board carta-board">
+    <div class="board-head">
+      <span>#</span><span>Creator</span><span class="col-reach">Jangkauan</span><span class="ta-r">Skor</span>
+    </div>
+    <div id="cartaRows"></div>
+  </div>
+
+  <div class="threshold">
+    🔒 Hanya skor bertauliah <b>50 ke atas</b> muncul di carta awam — handle &amp; skor sahaja, tiada maklumat peribadi. Skor di bawah 50 kekal peribadi; audit semula bila-bila masa selepas menambah baik.
+  </div>
+
+  <div class="carta-method method">
+    <h2>Bagaimana skor dikira?</h2>
+    <p>Setiap audit bertauliah ditarik dari API rasmi platform — bukan agakan. Skor 0–100 dipecahkan kepada 6 faktor yang boleh creator tambah baik.</p>
+    <div class="method-grid">
+      <div class="mcard"><div class="w">30%</div><b>Kualiti Engagement</b><span>Like, komen, share, save ÷ jangkauan</span></div>
+      <div class="mcard"><div class="w">15%</div><b>Jangkauan Asas</b><span>Saiz audien (log, dinormal ikut niche)</span></div>
+      <div class="mcard"><div class="w">15%</div><b>Konsistensi</b><span>Kekerapan posting 30–90 hari</span></div>
+      <div class="mcard"><div class="w">15%</div><b>Momentum</b><span>Trend pertumbuhan follower & engage</span></div>
+      <div class="mcard"><div class="w">15%</div><b>Kedalaman Konten</b><span>Nisbah komen, kelajuan reply, share</span></div>
+      <div class="mcard"><div class="w">10%</div><b>Autentik</b><span>Semakan anomali & pola bot</span></div>
+    </div>
+  </div>
+</main>
+
+<footer class="carta-footer">© 2026 Wiradigital · Carta dikemas kini setiap 24 jam · <a href="#" onclick="goPage('home');return false;" style="color:var(--creator-deep);font-weight:600">← Kembali ke Laman Utama</a> · Made with ❤️ in Malaysia 🇲🇾</footer>
+
+</div><!-- end pageCarta -->
+
+<script>
+// ============================================================
+// SHARED DATA
+// ============================================================
+const RG = ['linear-gradient(135deg,#15B8A6,#3dd6c4)','linear-gradient(135deg,#E8A33D,#f0c068)',
+  'linear-gradient(135deg,#5B5BD6,#8a7bff)','linear-gradient(135deg,#E1306C,#f06292)',
+  'linear-gradient(135deg,#1877F2,#5fa3ff)','linear-gradient(135deg,#0E8C7E,#15B8A6)',
+  'linear-gradient(135deg,#9333EA,#c084fc)','linear-gradient(135deg,#0EA5E9,#67d3f5)'];
+const PM = {fb:{c:'#1877F2',g:'f'},ig:{c:'#E1306C',g:'◉'},tiktok:{c:'#000',g:'♪'},x:{c:'#111',g:'𝕏'},threads:{c:'#000',g:'⊚'}};
+const CREATORS = [
+  {h:'@nadia.daily',  ni:'Gaya Hidup · KL',           reach:'1.2J', p:['tiktok','ig','threads'], s:{fb:74,ig:91,tiktok:96,x:60,threads:93,all:94}},
+  {h:'@aiman.creates',ni:'Teknologi · Selangor',       reach:'880K', p:['tiktok','fb'],           s:{fb:88,ig:82,tiktok:90,x:71,threads:88,all:90}},
+  {h:'@faiz.makan',   ni:'Makanan · Penang',           reach:'640K', p:['ig','threads'],          s:{fb:69,ig:89,tiktok:80,x:55,threads:86,all:87}},
+  {h:'@siti.travels', ni:'Pelancongan · Johor',        reach:'510K', p:['tiktok','x'],            s:{fb:62,ig:78,tiktok:88,x:74,threads:70,all:83}},
+  {h:'@raq.fitness',  ni:'Kesihatan · Sabah',          reach:'430K', p:['ig','fb'],               s:{fb:81,ig:84,tiktok:76,x:52,threads:66,all:79}},
+  {h:'@hana.beauty',  ni:'Gaya Hidup · KL',            reach:'390K', p:['ig','tiktok'],           s:{fb:58,ig:86,tiktok:83,x:48,threads:64,all:77}},
+  {h:'@danish.tech',  ni:'Teknologi · Melaka',         reach:'320K', p:['x','threads'],           s:{fb:54,ig:62,tiktok:70,x:82,threads:80,all:75}},
+  {h:'@ain.foodie',   ni:'Makanan · KL',               reach:'280K', p:['tiktok','ig'],           s:{fb:60,ig:80,tiktok:84,x:50,threads:62,all:73}},
+  {h:'@zul.travels',  ni:'Pelancongan · Terengganu',   reach:'210K', p:['fb','ig'],               s:{fb:76,ig:71,tiktok:64,x:45,threads:58,all:70}},
+  {h:'@mira.wellness',ni:'Kesihatan · Perak',          reach:'180K', p:['threads','ig'],          s:{fb:52,ig:68,tiktok:60,x:57,threads:74,all:67}},
+  {h:'@khai.gaming',  ni:'Teknologi · Kedah',          reach:'150K', p:['tiktok','x'],            s:{fb:48,ig:55,tiktok:79,x:66,threads:54,all:64}},
+  {h:'@lisa.lifestyle',ni:'Gaya Hidup · Johor',        reach:'120K', p:['ig','fb'],               s:{fb:64,ig:72,tiktok:58,x:42,threads:50,all:61}},
+];
+const RCTX = {
+  all:'<b>Wira Index</b> · gabungan berwajaran 5 platform',
+  fb:'<b>Facebook Page</b> · kedudukan ikut skor FB Page sahaja',
+  ig:'<b>Instagram</b> · kedudukan ikut skor IG sahaja',
+  tiktok:'<b>TikTok</b> · kedudukan ikut skor TikTok sahaja',
+  x:'<b>X</b> · kedudukan ikut skor X sahaja',
+  threads:'<b>Threads</b> · kedudukan ikut skor Threads sahaja'
+};
+
+// ============================================================
+// PAGE ROUTING
+// ============================================================
+function goPage(page, anchor){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('pageHome').style.display = page==='home'?'':'none';
+  document.getElementById('pageCarta').style.display = page==='carta'?'':'none';
+  if(page==='home') document.getElementById('pageHome').classList.add('active');
+  if(page==='carta') document.getElementById('pageCarta').classList.add('active');
+
+  // nav active state
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  if(page==='carta') document.getElementById('navCarta').classList.add('active');
+  else document.getElementById('navHome').classList.add('active');
+
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(anchor){
+    setTimeout(()=>{
+      const el = document.getElementById(anchor);
+      if(el) el.scrollIntoView({behavior:'smooth'});
+    },100);
+  }
+
+  if(page==='carta') renderCarta('all');
+}
+
+// fix display — use class instead of style.display so CSS .page.active works
+document.querySelectorAll('.page').forEach(p=>{p.style.display='';});
+
+// ============================================================
+// HOME — MODE SWITCH
+// ============================================================
+const COPY = {
+  gig:{word:"freelancer berbakat",sub:"Pemilik bisnes upah freelancer untuk siapkan kerja, atau buka projek untuk bidaan. Pembayaran escrow selamat dari mula hingga siap.",cap:"Pasaran gaya Fiverr/Upwork — cari freelancer ikut kemahiran, harga & ulasan.",cta:"Jelajah Pasaran"},
+  creator:{word:"content creator bertauliah",sub:"Setiap content creator diaudit merentas IG, FB Page, TikTok, X & Threads jadi satu skor 0–100. Jenama pilih ikut Wira Index, niche & kadar — bayaran dilindungi escrow.",cap:"Pasaran content creator — skor bertauliah merentas 5 platform, carta terbuka & kempen jenama.",cta:"Semak skor content creator"}
+};
+const STEPS = {
+  gig:[
+    {h:"Cari & Pilih",p:"Semak portfolio, ulasan & harga. Pilih pakej perkhidmatan atau buka projek untuk bidaan."},
+    {h:"Bayar Secara Escrow",p:"Dana anda disimpan selamat dalam escrow. Freelancer terima bayaran hanya selepas anda berpuas hati."},
+    {h:"Terima & Luluskan",p:"Semak hasil kerja. Luluskan untuk melepaskan bayaran, atau minta semakan percuma."}
+  ],
+  creator:[
+    {h:"Audit & Skor",p:"Content creator sambung platform melalui API rasmi → dapat skor 0–100 bertauliah dalam 30 saat."},
+    {h:"Cari & Jemput",p:"Jenama tapis content creator ikut Wira Index, niche, kadar & lokasi. Jemput ke kempen."},
+    {h:"Kempen & Escrow",p:"Danakan kempen melalui escrow. Content creator hantar hasil kerja, anda luluskan, bayaran dilepaskan."}
+  ]
+};
+
+function setMode(mode){
+  const c = COPY[mode];
+  document.body.classList.toggle('creator-mode', mode==='creator');
+  document.getElementById('swWord').textContent = c.word;
+  document.getElementById('heroSub').textContent = c.sub;
+  document.getElementById('switchCap').textContent = c.cap;
+  document.getElementById('primaryCta').textContent = c.cta;
+  document.getElementById('gigView').style.display = mode==='gig'?'block':'none';
+  document.getElementById('creatorView').style.display = mode==='creator'?'block':'none';
+  syncSlider('modeswitch','slider',mode);
+  if(mode==='creator') runScore();
+}
+
+function syncSlider(wrapId, sliderId, mode){
+  const ws = document.getElementById(wrapId);
+  if(!ws) return;
+  const btns = ws.querySelectorAll('button');
+  const slider = document.getElementById(sliderId);
+  btns.forEach(b=>b.classList.toggle('on', b.dataset.mode===mode));
+  const active = ws.querySelector('button.on');
+  if(!active) return;
+  slider.style.width = active.offsetWidth + 'px';
+  slider.style.transform = `translateX(${active.offsetLeft - 5}px)`;
+  slider.style.background = mode==='creator' ? 'var(--creator)' : 'var(--gig)';
+}
+
+function runScore(){
+  const num = document.getElementById('scoreNum');
+  const fill = document.getElementById('meterFill');
+  const target = 84;
+  let v = 0;
+  fill.style.width = target + '%';
+  clearInterval(window._si);
+  window._si = setInterval(()=>{
+    v += 3; if(v>=target){v=target;clearInterval(window._si);}
+    num.textContent = v;
+  },22);
+  document.querySelectorAll('#creatorView .fbar i').forEach(i=>{
+    i.style.width = '0'; requestAnimationFrame(()=>{ i.style.width = i.dataset.w; });
+  });
+}
+
+document.querySelectorAll('#modeswitch button').forEach(b=>{
+  b.addEventListener('click',()=>setMode(b.dataset.mode));
+});
+
+function renderSteps(mode){
+  const wrap = document.getElementById('howSteps');
+  wrap.innerHTML = STEPS[mode].map((s,i)=>`
+    <div class="step"><div class="num">${i+1}</div><h3>${s.h}</h3><p>${s.p}</p></div>`).join('');
+  document.getElementById('howTitle').textContent = mode==='gig'?'Bagaimana Upah Freelancer berfungsi?':'Bagaimana Upah Content Creator berfungsi?';
+  syncSlider('howSwitch','howSlider',mode);
+}
+document.querySelectorAll('#howSwitch button').forEach(b=>{
+  b.addEventListener('click',()=>renderSteps(b.dataset.mode));
+});
+
+// ============================================================
+// HOME — RANKING PREVIEW
+// ============================================================
+function renderRank(key){
+  document.getElementById('rankCtx').innerHTML = RCTX[key];
+  const ranked = CREATORS.map(c=>({...c,score:c.s[key]})).filter(c=>c.score>=50).sort((a,b)=>b.score-a.score);
+
+  const order=[ranked[1],ranked[0],ranked[2]], cls=['second','first','third'], medal=['🥈','🥇','🥉'];
+  document.getElementById('rankPodium').innerHTML = order.map((c,i)=>{
+    if(!c) return '<div></div>';
+    const idx=CREATORS.findIndex(x=>x.h===c.h);
+    return `<div class="pod ${cls[i]}"><div class="medal">${medal[i]}</div>
+      <div class="pav" style="background:${RG[idx%RG.length]}">${c.h[1].toUpperCase()}</div>
+      <div class="ph">${c.h}</div><div class="pn">${c.ni}</div>
+      <div class="psc">${c.score}<small>/100</small></div>
+      <div class="pp-row">${c.p.map(p=>`<span class="pp" style="background:${PM[p].c}">${PM[p].g}</span>`).join('')}</div></div>`;
+  }).join('');
+
+  const deltas=['up','up','flat','down','up','flat','up','down','flat','up'];
+  document.getElementById('rankRows').innerHTML = ranked.slice(3).map((c,i)=>{
+    const idx=CREATORS.findIndex(x=>x.h===c.h), d=deltas[i%deltas.length];
+    const dsym=d==='up'?'▲':d==='down'?'▼':'–', dnum=d==='flat'?'':Math.floor(Math.random()*3+1);
+    return `<div class="brow"><span class="rk">${i+4}<span class="delta ${d}">${dsym}${dnum}</span></span>
+      <div class="who"><span class="av" style="background:${RG[idx%RG.length]}">${c.h[1].toUpperCase()}</span>
+        <div><div class="hn">${c.h}<span class="vbadge">✓ Disahkan</span></div><div class="ni">${c.ni}</div></div></div>
+      <span class="reach col-reach">${c.reach} jangkauan</span>
+      <span class="scorecell"><span class="bar"><i data-w="${c.score}%"></i></span><span class="v">${c.score}</span></span></div>`;
+  }).join('');
+
+  requestAnimationFrame(()=>{document.querySelectorAll('#rankRows .bar i').forEach(i=>{i.style.width=i.dataset.w;});});
+}
+document.querySelectorAll('#rankTabs .rtab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('#rankTabs .rtab').forEach(x=>x.classList.remove('on'));
+    t.classList.add('on'); renderRank(t.dataset.key);
+  });
+});
+document.querySelectorAll('#rankNiche .chip').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('#rankNiche .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on');
+  });
+});
+
+// ============================================================
+// CARTA PAGE — FULL RANKING
+// ============================================================
+function renderCarta(key){
+  document.getElementById('cartaCtxNote').innerHTML = RCTX[key];
+  const ranked = CREATORS.map(c=>({...c,score:c.s[key]})).filter(c=>c.score>=50).sort((a,b)=>b.score-a.score);
+
+  const order=[ranked[1],ranked[0],ranked[2]], cls=['second','first','third'], medal=['🥈','🥇','🥉'];
+  document.getElementById('cartaPodium').innerHTML = order.map((c,i)=>{
+    if(!c) return '<div></div>';
+    const idx=CREATORS.findIndex(x=>x.h===c.h);
+    return `<div class="pod ${cls[i]}"><div class="medal">${medal[i]}</div>
+      <div class="pav" style="background:${RG[idx%RG.length]}">${c.h[1].toUpperCase()}</div>
+      <div class="ph">${c.h}</div><div class="pn">${c.ni}</div>
+      <div class="psc">${c.score}<small>/100</small></div>
+      <div class="pp-row">${c.p.map(p=>`<span class="pp" style="background:${PM[p].c}">${PM[p].g}</span>`).join('')}</div></div>`;
+  }).join('');
+
+  const deltas=['up','up','flat','down','up','flat','up','down','flat','up'];
+  document.getElementById('cartaRows').innerHTML = ranked.slice(3).map((c,i)=>{
+    const idx=CREATORS.findIndex(x=>x.h===c.h), d=deltas[i%deltas.length];
+    const dsym=d==='up'?'▲':d==='down'?'▼':'–', dnum=d==='flat'?'':Math.floor(Math.random()*3+1);
+    return `<div class="row"><span class="rk">${i+4}<span class="delta ${d}">${dsym}${dnum}</span></span>
+      <div class="who"><span class="av" style="background:${RG[idx%RG.length]}">${c.h[1].toUpperCase()}</span>
+        <div><div class="hn">${c.h}<span class="vbadge">✓ Disahkan</span></div><div class="ni">${c.ni}</div></div></div>
+      <span class="reach col-reach">${c.reach} jangkauan</span>
+      <span class="scorecell"><span class="bar"><i data-w="${c.score}%"></i></span><span class="v">${c.score}</span></span></div>`;
+  }).join('');
+
+  requestAnimationFrame(()=>{document.querySelectorAll('#cartaRows .bar i').forEach(i=>{i.style.width=i.dataset.w;});});
+}
+document.querySelectorAll('#cartaTabs .tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('#cartaTabs .tab').forEach(x=>x.classList.remove('on'));
+    t.classList.add('on'); renderCarta(t.dataset.key);
+  });
+});
+document.querySelectorAll('#cartaNiche .chip').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('#cartaNiche .chip').forEach(x=>x.classList.remove('on')); c.classList.add('on');
+  });
+});
+
+// ============================================================
+// INIT
+// ============================================================
+renderSteps('gig');
+renderRank('all');
+// init sliders after DOM painted
+requestAnimationFrame(()=>{
+  syncSlider('modeswitch','slider','gig');
+  syncSlider('howSwitch','howSlider','gig');
+});
+
+window.addEventListener('resize',()=>{
+  const mode = document.body.classList.contains('creator-mode')?'creator':'gig';
+  syncSlider('modeswitch','slider',mode);
+  const howActive = document.querySelector('#howSwitch button.on');
+  if(howActive) syncSlider('howSwitch','howSlider',howActive.dataset.mode);
+});
+</script>
+</body>
+</html>

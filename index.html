@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wiradigital — Upah Freelancer & Content Creator. Satu Platform.</title>
+  <meta name="description" content="Wiradigital ialah satu platform untuk upah freelancer atau content creator bertauliah. Escrow selamat dari mula hingga siap." />
+  <link rel="canonical" href="https://wiradigital.my/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="ann">🎉 Satu platform untuk semua — upah <b>Freelancer</b> atau <b>Content Creator</b> bertauliah. <a href="#" onclick="goPage('home');return false;">Daftar percuma →</a></div>
+
+  <nav>
+    <div class="wrap nav-in">
+      <a class="logo" onclick="goPage('home')"><span class="mark">W</span>Wiradigital</a>
+      <div class="nav-links">
+        <a id="navHome" onclick="goPage('home')" class="active">Laman Utama</a>
+        <a id="navEngines" onclick="goPage('home','engines')">Content Creator & Freelancer</a>
+        <a id="navCarta" onclick="goPage('carta')">Carta Creator</a>
+        <a id="navHow" onclick="goPage('home','how')">Cara Kerja</a>
+        <a id="navChoose" onclick="goPage('home','choose')">Cara Upah</a>
+      </div>
+      <div class="nav-cta">
+        <a href="#" class="btn btn-ghost">Log Masuk</a>
+        <a href="#" class="btn btn-accent" id="navCta">Daftar Percuma 🚀</a>
+      </div>
+    </div>
+  </nav>
+
+  <div id="pageHome" class="page active">
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow"><span class="dot"></span>🇲🇾 Platform Freelancer + Content Creator #1 Malaysia</span>
+          <h1 class="hero-h">Upah <span class="sw" id="swWord">freelancer berbakat</span>.<br>Satu platform, semua bakat.</h1>
+          <p class="hero-sub" id="heroSub">Pemilik bisnes upah freelancer untuk siapkan kerja, atau upah content creator bertauliah untuk kempen jenama. Pembayaran escrow selamat dari mula hingga siap.</p>
+
+          <div style="margin-top:26px">
+            <div class="modeswitch" id="modeswitch">
+              <span class="slider" id="slider"></span>
+              <button class="on" data-mode="gig"><span class="ic">💼</span> Upah Freelancer</button>
+              <button data-mode="creator"><span class="ic">⭐</span> Upah Content Creator</button>
+            </div>
+            <p class="switch-cap" id="switchCap">Pasaran gaya Fiverr/Upwork — cari freelancer ikut kemahiran, harga & ulasan.</p>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#" class="btn btn-accent btn-lg" id="primaryCta">Jelajah Pasaran</a>
+            <a href="#" class="btn btn-ghost btn-lg" onclick="goPage('home','engines');return false;">Lihat cara ia berfungsi →</a>
+          </div>
+
+          <div class="trust">
+            <div><div class="n">50K+</div><div class="l">Freelancer & Content Creator</div></div>
+            <div><div class="n">RM 12J+</div><div class="l">Nilai Urus Niaga Diproses</div></div>
+            <div><div class="n">5</div><div class="l">Platform Disokong</div></div>
+            <div><div class="n">4.8 ⭐</div><div class="l">Penilaian Platform</div></div>
+          </div>
+        </div>
+
+        <div class="panel" id="panel">
+          <div id="gigView">
+            <div class="panel-head"><span class="pip"></span> PASARAN FREELANCER · Terpilih</div>
+            <div class="gigcard">
+              <div class="gig-thumb">🎨</div>
+              <div class="gig-meta"><b>Logo Design Premium</b><span>Razif Kreasi · 5.0 (312)</span></div>
+              <div class="gig-price"><div class="p">RM 200</div><div class="s">🔒 Escrow</div></div>
+            </div>
+            <div class="gigcard">
+              <div class="gig-thumb" style="background:linear-gradient(135deg,#5B5BD6,#7c7cf0)">💻</div>
+              <div class="gig-meta"><b>UI/UX — Mobile & Web</b><span>Amirul Hafiz · 5.0 (189)</span></div>
+              <div class="gig-price"><div class="p">RM 300</div><div class="s">🔒 Escrow</div></div>
+            </div>
+            <div class="gigcard" style="margin-bottom:0">
+              <div class="gig-thumb" style="background:linear-gradient(135deg,#4848B8,#6a6ae0)">📣</div>
+              <div class="gig-meta"><b>Pengurusan Media Sosial</b><span>Nadia Studio · 4.9 (74)</span></div>
+              <div class="gig-price"><div class="p">RM 450</div><div class="s">🔒 Escrow</div></div>
+            </div>
+          </div>
+
+          <div class="score-demo" id="creatorView">
+            <div class="panel-head"><span class="pip" style="background:var(--creator)"></span> SKOR CONTENT CREATOR · Audit Bertauliah</div>
+            <div class="score-top">
+              <div class="ava">A</div>
+              <div><b>@aiman.creates</b><span>Gaya Hidup · Selangor</span></div>
+              <div class="verified">✓ Disahkan</div>
+            </div>
+            <div class="bignum"><span class="v" id="scoreNum">0</span><span class="o">/100</span><span class="tag">Wira Index</span></div>
+            <div class="meter"><i id="meterFill"></i></div>
+            <div class="plats">
+              <span class="plat"><span class="pd" style="background:#000">⊚</span>Threads 88</span>
+              <span class="plat"><span class="pd" style="background:#E1306C">◉</span>IG 82</span>
+              <span class="plat"><span class="pd" style="background:#1877F2">f</span>FB 71</span>
+              <span class="plat"><span class="pd" style="background:#000">♪</span>TikTok 90</span>
+              <span class="plat"><span class="pd" style="background:#111">𝕏</span>X 64</span>
+            </div>
+            <div class="factors">
+              <div class="frow"><span class="fl">Kualiti Interaksi</span><span class="fbar"><i data-w="92%"></i></span><span class="fv">92</span></div>
+              <div class="frow"><span class="fl">Konsistensi</span><span class="fbar"><i data-w="78%"></i></span><span class="fv">78</span></div>
+              <div class="frow"><span class="fl">Momentum</span><span class="fbar"><i data-w="85%"></i></span><span class="fv">85</span></div>
+              <div class="frow"><span class="fl">Ketulenan</span><span class="fbar"><i data-w="96%"></i></span><span class="fv">96</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="blk" id="engines">
+      <div class="wrap">
+        <div class="sec-head-row">
+          <div>
+            <div class="sec-eyebrow">Content Creator & Freelancer, satu akaun</div>
+            <h2 class="sec-h">Pilih apa yang bisnes anda perlukan</h2>
+            <p class="sec-lead">Sesetengah kerja perlukan tangan pakar. Sesetengah kempen perlukan suara berpengaruh. Wiradigital beri kedua-duanya — guna satu, atau guna kedua-duanya.</p>
+          </div>
+        </div>
+        <div class="engines">
+          <div class="engine gig">
+            <span class="badge">💼 Upah Freelancer</span>
+            <h3>Upah freelancer untuk siapkan kerja</h3>
+            <p>Pasaran perkhidmatan digital — reka bentuk, web, video, penulisan & lebih. Tempah pakej harga tetap atau buka projek untuk bidaan.</p>
+            <ul>
+              <li><span class="ck">✓</span> Katalog perkhidmatan harga tetap + papan projek bidaan</li>
+              <li><span class="ck">✓</span> Tahap Wira & portfolio yang disahkan</li>
+              <li><span class="ck">✓</span> Bayaran escrow — dilepaskan hanya bila anda berpuas hati</li>
+              <li><span class="ck">✓</span> 9 kategori perkhidmatan digital</li>
+            </ul>
+          </div>
+          <div class="engine creator">
+            <span class="badge">⭐ Upah Content Creator</span>
+            <h3>Upah content creator bertauliah untuk kempen</h3>
+            <p>Setiap content creator diaudit merentas 5 platform → satu skor 0–100 yang difahami jenama. Pilih ikut Wira Index, niche, kadar & lokasi.</p>
+            <ul>
+              <li><span class="ck">✓</span> Skor merentas IG, FB Page, TikTok, X & Threads</li>
+              <li><span class="ck">✓</span> Audit disahkan melalui API rasmi (bukan agakan)</li>
+              <li><span class="ck">✓</span> Creator tetapkan upah sendiri — bayar sekali, tiada langganan</li>
+              <li><span class="ck">✓</span> Kempen + escrow + AI Coach untuk naikkan skor</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="omni" style="margin-top:24px">
+          <div>
+            <div class="sec-eyebrow" style="color:var(--gold)">Serba Lengkap</div>
+            <h2>Satu syarikat. Satu papan pemuka. Semua bakat digital.</h2>
+            <p>Agensi & jenama urus kerja freelancer dan kempen content creator di tempat yang sama — satu bil, satu escrow, satu pasukan. Tukar antara keduanya bila-bila masa.</p>
+            <div class="omni-tags">
+              <span>Akaun Agensi</span><span>Berbilang Klien</span><span>Escrow Bersepadu</span>
+              <span>SST & MyInvois</span><span>FPX / DuitNow</span><span>Patuh PDPA</span>
+            </div>
+          </div>
+          <div class="omni-card">
+            <div class="row"><div class="ico" style="background:#5B5BD6">💼</div><div><b>3 kerja freelancer aktif</b><span>Reka bentuk, web, video — escrow ditahan</span></div></div>
+            <div class="row"><div class="ico" style="background:#15B8A6">⭐</div><div><b>2 kempen content creator</b><span>8 creator · jangkauan 420K · diluluskan</span></div></div>
+            <div class="row"><div class="ico" style="background:#E8A33D">📊</div><div><b>1 laporan klien</b><span>Atribusi penuh merentas kedua-dua perkhidmatan</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk" id="how" style="background:var(--paper-2)">
+      <div class="wrap">
+        <div class="sec-head-row">
+          <div>
+            <div class="sec-eyebrow" id="howEyebrow">Mudah & selamat</div>
+            <h2 class="sec-h" id="howTitle">Bagaimana Upah Freelancer berfungsi?</h2>
+          </div>
+          <div class="modeswitch" id="howSwitch" style="margin-bottom:4px">
+            <span class="slider" id="howSlider"></span>
+            <button class="on" data-mode="gig"><span class="ic">💼</span> Freelancer</button>
+            <button data-mode="creator"><span class="ic">⭐</span> Content Creator</button>
+          </div>
+        </div>
+        <div class="steps" id="howSteps"></div>
+      </div>
+    </section>
+
+    <section class="blk" id="leaderboard">
+      <div class="wrap">
+        <div class="sec-head-row">
+          <div>
+            <div class="sec-eyebrow" style="color:var(--creator-deep)">Carta Content Creator MY</div>
+            <h2 class="sec-h">Skor sebenar. Disusun. Terbuka.</h2>
+            <p class="sec-lead">Kedudukan content creator bertauliah merentas 5 platform. Pilih platform — atau lihat <b>Wira Index</b> gabungan, carta utama kami.</p>
+          </div>
+          <a href="carta.html" class="btn btn-creator">Lihat carta penuh →</a>
+        </div>
+
+        <div class="rank-tabs" id="rankTabs">
+          <button class="rtab" data-key="fb"      style="--c:var(--fb)"><span class="rank-no">01</span><span class="gi">f</span> FB Page</button>
+          <button class="rtab" data-key="ig"      style="--c:var(--ig)"><span class="rank-no">02</span><span class="gi">◉</span> Instagram</button>
+          <button class="rtab" data-key="tiktok"  style="--c:var(--tt)"><span class="rank-no">03</span><span class="gi">♪</span> TikTok</button>
+          <button class="rtab" data-key="x"       style="--c:var(--xx)"><span class="rank-no">04</span><span class="gi">𝕏</span> X</button>
+          <button class="rtab" data-key="threads" style="--c:var(--th)"><span class="rank-no">05</span><span class="gi">⊚</span> Threads</button>
+          <button class="rtab main on" data-key="all" style="--c:var(--creator)"><span class="rank-no">06</span><span class="gi">★</span> Semua</button>
+        </div>
+
+        <div class="rank-filter">
+          <div class="filt-group" id="rankNiche">
+            <span class="chip on">Semua niche</span>
+            <span class="chip">Gaya Hidup</span>
+            <span class="chip">Teknologi</span>
+            <span class="chip">Makanan</span>
+            <span class="chip">Pelancongan</span>
+            <span class="chip">Kesihatan</span>
+          </div>
+          <div class="ctx-note" id="rankCtx"><b>Wira Index</b> · gabungan berwajaran 5 platform</div>
+        </div>
+
+        <div class="podium" id="rankPodium"></div>
+
+        <div class="board">
+          <div class="board-head">
+            <span>#</span><span>Content Creator</span><span class="col-reach">Jangkauan</span><span class="ta-r">Skor</span>
+          </div>
+          <div id="rankRows"></div>
+        </div>
+
+        <div class="threshold">
+          🔒 Hanya skor bertauliah <b>50 ke atas</b> dipaparkan di carta terbuka — nama pengguna &amp; skor sahaja. Skor di bawah 50 kekal peribadi; audit semula bila-bila masa selepas menambah baik.
+        </div>
+
+        <div class="method">
+          <h3>Bagaimana skor dikira?</h3>
+          <p>Setiap audit bertauliah diambil daripada API rasmi platform — bukan agakan. Skor 0–100 dipecahkan kepada 6 faktor yang boleh ditambah baik oleh content creator.</p>
+          <div class="method-grid">
+            <div class="mcard"><div class="w">30%</div><b>Kualiti Interaksi</b><span>Suka, komen, kongsi, simpan ÷ jangkauan</span></div>
+            <div class="mcard"><div class="w">15%</div><b>Jangkauan Asas</b><span>Saiz audiens (log, dinormal ikut niche)</span></div>
+            <div class="mcard"><div class="w">15%</div><b>Konsistensi</b><span>Kekerapan menyiar 30–90 hari</span></div>
+            <div class="mcard"><div class="w">15%</div><b>Momentum</b><span>Trend pertumbuhan pengikut & interaksi</span></div>
+            <div class="mcard"><div class="w">15%</div><b>Kedalaman Kandungan</b><span>Nisbah komen, kelajuan balasan, kongsi</span></div>
+            <div class="mcard"><div class="w">10%</div><b>Ketulenan</b><span>Semakan anomali & corak bot</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk" id="choose" style="background:var(--paper-2)">
+      <div class="wrap">
+        <div class="sec-head-row">
+          <div>
+            <div class="sec-eyebrow">Cara upah ditetapkan</div>
+            <h2 class="sec-h">Tiada langganan bulanan. Bayar sekali sahaja.</h2>
+            <p class="sec-lead">Content creator & freelancer tetapkan upah mereka sendiri untuk setiap kerja. Anda bayar sekali (one-time) untuk setiap upahan — tiada caj berulang.</p>
+          </div>
+        </div>
+
+        <div class="ratewrap">
+          <div class="rate-explain">
+            <div class="rstep">
+              <div class="ri">✍️</div>
+              <div><b>Content creator tetapkan upah sendiri</b><p>Setiap content creator & freelancer menentukan kadar mereka sendiri bagi setiap jenis kerja — post, video, kempen atau pakej perkhidmatan.</p></div>
+            </div>
+            <div class="rstep alt">
+              <div class="ri">📊</div>
+              <div><b>Platform cadangkan kadar ikut ranking</b><p>Berdasarkan Wira Index mereka, platform cadangkan julat kadar yang berpatutan. Ia hanya cadangan — content creator bebas ubah balik ke harga pilihan mereka.</p></div>
+            </div>
+            <div class="rstep gold">
+              <div class="ri">🎁</div>
+              <div><b>Diskaun promosi platform</b><p>Semasa promosi platform, diskaun dikenakan ke atas kadar dan <b>client perlu mengikutinya</b> — content creator tetap dibayar penuh, platform menanggung diskaun.</p></div>
+            </div>
+          </div>
+
+          <div class="ratecard">
+            <div class="rc-top">
+              <div class="av">A</div>
+              <div><b>@aiman.creates</b><span>Teknologi · Selangor</span></div>
+              <div class="rc-idx"><div class="v">90</div><div class="l">WIRA INDEX</div></div>
+            </div>
+            <div class="rc-suggest">💡 Cadangan platform untuk Index 90: <b>RM 850 – RM 1,400</b></div>
+            <div class="rc-line">
+              <div class="lbl">1 Video Hero<small>TikTok + Reels</small></div>
+              <div class="rc-price"><span class="amt">RM 1,200</span><span class="edit">Ubah</span></div>
+            </div>
+            <div class="rc-line">
+              <div class="lbl">3 Post Kempen<small>IG + FB + Threads</small></div>
+              <div class="rc-price"><span class="amt">RM 750</span><span class="edit">Ubah</span></div>
+            </div>
+            <div class="rc-line">
+              <div class="lbl">1 Pakej Penuh<small>Video + 3 post + stories</small></div>
+              <div class="rc-price"><span class="amt">RM 1,800</span><span class="edit">Ubah</span></div>
+            </div>
+            <div class="rc-promo">
+              <div class="pr-row"><span>Pakej Penuh (kadar creator)</span><span class="strike">RM 1,800</span></div>
+              <div class="pr-row"><span><span class="tagp">PROMO −15%</span> ditanggung platform</span><span class="final">RM 1,530</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="feemodel">
+          <div class="feecard">
+            <div class="fi" style="background:var(--creator)">🚀</div>
+            <b>Sertai Percuma</b>
+            <div class="big">RM 0</div>
+            <p>Daftar, jelajah pasaran, lihat carta & semak skor — tiada bayaran masuk, tiada langganan.</p>
+          </div>
+          <div class="feecard">
+            <div class="fi" style="background:var(--gig)">🤝</div>
+            <b>Bayar Setiap Upahan</b>
+            <div class="big">Sekali sahaja</div>
+            <p>Anda bayar kadar yang ditetapkan content creator atau freelancer — sekali, untuk kerja itu sahaja. Tiada caj bulanan.</p>
+          </div>
+          <div class="feecard">
+            <div class="fi" style="background:var(--gold)">🔒</div>
+            <b>Yuran Platform + Escrow</b>
+            <div class="big">Telus</div>
+            <p>Yuran platform kecil ditambah pada setiap urus niaga. Dana ditahan dalam escrow & dilepaskan hanya bila kerja diluluskan.</p>
+          </div>
+        </div>
+
+        <p class="feenote">💡 <b>Tiada upah bulanan.</b> Setiap content creator & freelancer dibayar sekali bagi setiap kerja yang diupah — mudah, telus, dan adil untuk kedua-dua pihak.</p>
+      </div>
+    </section>
+
+    <section class="blk" id="daftar">
+      <div class="wrap">
+        <div class="finalcta">
+          <h2>Sedia untuk bermula?</h2>
+          <p>Sertai 50,000+ freelancer, content creator & jenama yang mempercayai Wiradigital — satu platform untuk semua bakat digital Malaysia.</p>
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+            <a href="#" class="btn btn-solid btn-lg">Daftar Percuma 🚀</a>
+            <a href="carta.html" class="btn btn-ghost btn-lg" style="color:#fff;border:1px solid rgba(255,255,255,.4)">Semak carta creator →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot-grid">
+          <div>
+            <a href="#" class="logo" onclick="goPage('home');return false;"><span class="mark">W</span>Wiradigital</a>
+            <p>Platform ekonomi gig digital + pasaran content creator Malaysia. Menghubungkan freelancer, content creator & jenama tempatan.</p>
+          </div>
+          <div class="foot-col">
+            <h4>Platform</h4>
+            <a href="#">Pasaran Freelancer</a><a href="#">Pasaran Content Creator</a>
+            <a href="carta.html">Carta Content Creator</a><a href="#">Struktur Yuran</a>
+          </div>
+          <div class="foot-col">
+            <h4>Peranan</h4>
+            <a href="#">Jadi Freelancer</a><a href="#">Jadi Content Creator</a>
+            <a href="#">Jadi Agensi</a><a href="#">Jadi Afiliasi</a>
+          </div>
+          <div class="foot-col">
+            <h4>Sokongan</h4>
+            <a href="#">Dasar Privasi (PDPA)</a><a href="#">Dasar Bayaran Balik</a>
+            <a href="#">Penyelesaian Pertikaian</a><a href="#">support@wiradigital.my</a>
+          </div>
+        </div>
+        <div class="foot-bot">
+          <span>© 2026 Wiradigital. Hak Cipta Terpelihara.</span>
+          <span>Dibina dengan ❤️ di Malaysia 🇲🇾</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script>
+    function goPage(page, anchor){
+      if(page==='carta'){
+        window.location.href = 'carta.html' + (anchor ? ('#'+anchor) : '');
+        return;
+      }
+      // home
+      if(anchor){
+        const el = document.getElementById(anchor);
+        if(el) el.scrollIntoView({behavior:'smooth'});
+      }
+    }
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carta Creator Malaysia — Wiradigital</title>
+  <meta name="description" content="Carta content creator bertauliah merentas 5 platform dengan Wira Index (skor 0–100)." />
+  <link rel="canonical" href="https://wiradigital.my/carta" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <nav>
+    <div class="wrap nav-in">
+      <a class="logo" onclick="goPage('home')"><span class="mark">W</span>Wiradigital</a>
+      <div class="nav-links">
+        <a id="navHome" onclick="goPage('home')" class="">Laman Utama</a>
+        <a id="navEngines" onclick="goPage('home','engines')">Content Creator & Freelancer</a>
+        <a id="navCarta" onclick="goPage('carta')" class="active">Carta Creator</a>
+        <a id="navHow" onclick="goPage('home','how')">Cara Kerja</a>
+        <a id="navChoose" onclick="goPage('home','choose')">Cara Upah</a>
+      </div>
+      <div class="nav-cta">
+        <a href="#" class="btn btn-ghost">Log Masuk</a>
+        <a href="#" class="btn btn-accent" id="navCta">Daftar Percuma 🚀</a>
+      </div>
+    </div>
+  </nav>
+
+  <div id="pageCarta" class="page active">
+    <header class="carta-header">
+      <div class="wrap">
+        <span class="eyebrow"><span class="dot"></span>🇲🇾 Carta Creator Malaysia</span>
+        <h1 class="carta-title">Skor sebenar. Disusun. <span class="grad">Awam.</span></h1>
+        <p class="carta-lead">Ranking creator bertauliah merentas 5 platform. Pilih platform di bawah — atau lihat <b>Wira Index</b> gabungan, carta utama kami.</p>
+      </div>
+    </header>
+
+    <div class="tabs-wrap">
+      <div class="wrap">
+        <div class="tabs" id="cartaTabs">
+          <button class="tab" data-key="fb"      style="--c:var(--fb)"><span class="rank-no">01</span><span class="gi">f</span> FB Page</button>
+          <button class="tab" data-key="ig"      style="--c:var(--ig)"><span class="rank-no">02</span><span class="gi">◉</span> Instagram</button>
+          <button class="tab" data-key="tiktok"  style="--c:var(--tt)"><span class="rank-no">03</span><span class="gi">♪</span> TikTok</button>
+          <button class="tab" data-key="x"       style="--c:var(--xx)"><span class="rank-no">04</span><span class="gi">𝕏</span> X</button>
+          <button class="tab" data-key="threads" style="--c:var(--th)"><span class="rank-no">05</span><span class="gi">⊚</span> Threads</button>
+          <button class="tab main on" data-key="all" style="--c:var(--creator)"><span class="rank-no">06</span><span class="gi">★</span> Semua</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="wrap" style="padding-top:8px">
+      <div class="filterbar">
+        <div class="filt-group" id="cartaNiche">
+          <span class="chip on">Semua niche</span>
+          <span class="chip">Gaya Hidup</span>
+          <span class="chip">Teknologi</span>
+          <span class="chip">Makanan</span>
+          <span class="chip">Pelancongan</span>
+          <span class="chip">Kesihatan</span>
+        </div>
+        <div class="ctx-note" id="cartaCtxNote"><b>Wira Index</b> · gabungan berwajaran 5 platform</div>
+      </div>
+
+      <div class="podium" id="cartaPodium"></div>
+
+      <div class="board carta-board">
+        <div class="board-head">
+          <span>#</span><span>Creator</span><span class="col-reach">Jangkauan</span><span class="ta-r">Skor</span>
+        </div>
+        <div id="cartaRows"></div>
+      </div>
+
+      <div class="threshold">
+        🔒 Hanya skor bertauliah <b>50 ke atas</b> muncul di carta awam — handle &amp; skor sahaja, tiada maklumat peribadi. Skor di bawah 50 kekal peribadi; audit semula bila-bila masa selepas menambah baik.
+      </div>
+
+      <div class="carta-method method">
+        <h2>Bagaimana skor dikira?</h2>
+        <p>Setiap audit bertauliah ditarik dari API rasmi platform — bukan agakan. Skor 0–100 dipecahkan kepada 6 faktor yang boleh creator tambah baik.</p>
+        <div class="method-grid">
+          <div class="mcard"><div class="w">30%</div><b>Kualiti Engagement</b><span>Like, komen, share, save ÷ jangkauan</span></div></div>
+          <div class="mcard"><div class="w">15%</div><b>Jangkauan Asas</b><span>Saiz audien (log, dinormal ikut niche)</span></div></div>
+          <div class="mcard"><div class="w">15%</div><b>Konsistensi</b><span>Kekerapan posting 30–90 hari</span></div></div>
+          <div class="mcard"><div class="w">15%</div><b>Momentum</b><span>Trend pertumbuhan follower & engage</span></div></div>
+          <div class="mcard"><div class="w">15%</div><b>Kedalaman Konten</b><span>Nisbah komen, kelajuan reply, share</span></div></div>
+          <div class="mcard"><div class="w">10%</div><b>Autentik</b><span>Semakan anomali & pola bot</span></div></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="carta-footer">© 2026 Wiradigital · Carta dikemas kini setiap 24 jam · <a href="#" onclick="goPage('home');return false;" style="color:var(--creator-deep);font-weight:600">← Kembali ke Laman Utama</a> · Made with ❤️ in Malaysia 🇲🇾</footer>
+  </div>
+
+  <script src="assets/app.js"></script>
+  <script>
+    function goPage(page, anchor){
+      if(page==='home'){
+        window.location.href = 'index.html' + (anchor ? ('#'+anchor) : '');
+        return;
+      }
+    }
+  </script>
+</body>
+</html>
+
